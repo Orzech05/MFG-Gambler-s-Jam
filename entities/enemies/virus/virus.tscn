@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://1chgqors24c6"]
+
+[ext_resource type="PackedScene" uid="uid://c17oqpifidenm" path="res://entities/enemies/base_enemy.tscn" id="1_20205"]
+[ext_resource type="Texture2D" uid="uid://dhxf7cbncg8vq" path="res://entities/enemies/virus/sprite.png" id="2_cse4q"]
+[ext_resource type="Script" uid="uid://b51bj3a0wfdmx" path="res://components/follower_component.gd" id="3_cse4q"]
+[ext_resource type="Script" uid="uid://dsme4d1lcc1oo" path="res://common/state_machine.gd" id="4_7x3g4"]
+[ext_resource type="Script" uid="uid://crujld53c1f77" path="res://entities/enemies/states/follow_player.gd" id="5_efxub"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jm4vq"]
+radius = 37.0
+
+[node name="Virus" unique_id=1699053058 instance=ExtResource("1_20205")]
+motion_mode = 0
+enemy_name = "Virus"
+armor = 0.0
+damage = 5.0
+max_health = 20.0
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=960981626]
+shape = SubResource("CircleShape2D_jm4vq")
+
+[node name="Sprite2D" parent="." index="1" unique_id=727589965]
+position = Vector2(4, 0)
+texture = ExtResource("2_cse4q")
+
+[node name="FollowerComponent" type="Node" parent="." index="2" unique_id=219402302]
+script = ExtResource("3_cse4q")
+metadata/_custom_type_script = "uid://b51bj3a0wfdmx"
+
+[node name="StateMachine" type="Node" parent="." index="3" unique_id=1523485671 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_7x3g4")
+initial_state = NodePath("FollowPlayer")
+metadata/_custom_type_script = "uid://dsme4d1lcc1oo"
+
+[node name="FollowPlayer" type="Node" parent="StateMachine" index="0" unique_id=1421610417 node_paths=PackedStringArray("followerComponent")]
+script = ExtResource("5_efxub")
+followerComponent = NodePath("../../FollowerComponent")
+metadata/_custom_type_script = "uid://crujld53c1f77"

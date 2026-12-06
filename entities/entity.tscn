@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dqfkq7ug5cks5"]
+
+[ext_resource type="Script" uid="uid://dsrukh8kh7aqg" path="res://entities/entity.gd" id="1_jm4vq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_15w3e"]
+
+[node name="Entity" type="CharacterBody2D" unique_id=1699053058]
+motion_mode = 1
+script = ExtResource("1_jm4vq")
+metadata/_custom_type_script = "uid://dsrukh8kh7aqg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960981626]
+shape = SubResource("CircleShape2D_15w3e")
