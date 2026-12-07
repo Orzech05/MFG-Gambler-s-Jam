@@ -1,0 +1,23 @@
+@tool
+extends Node2D
+class_name EnemySpawn
+
+@export var radius: float = 100.0:
+	set(value):
+		radius = value
+		queue_redraw()
+
+var preview_color := Color.from_rgba8(255, 0, 0, 139)
+var preview_border_color := Color.from_rgba8(255, 138, 122, 144)
+
+func _ready() -> void:
+	add_to_group("enemy_spawns")
+
+func _exit_tree() -> void:
+	if is_in_group("enemy_spawns"):
+		remove_from_group("enemy_spawns")
+
+func _draw() -> void:
+	if Engine.is_editor_hint():
+		draw_circle(Vector2.ZERO, radius, preview_color);
+		draw_arc(Vector2.ZERO, radius, 0, TAU, 64, preview_border_color, 10)
