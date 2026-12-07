@@ -24,6 +24,12 @@ GameManager="*uid://do8xkwss43wqg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+entities=""
+enemies=""
+enemy_spawns=""
+
 [input]
 
 move_left={
