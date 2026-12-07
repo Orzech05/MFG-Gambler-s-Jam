@@ -1,16 +1,11 @@
-extends Node
+extends System
 class_name FollowerSystem
 
-func _physics_process(delta: float) -> void:
-	var entities = get_tree().get_nodes_in_group("entities")
-	
-	for entity in entities:
-		var component = entity.get_node_or_null("FollowerComponent")
-		if !component: continue
-		
-		process_entity(entity, component)
+func _init() -> void:
+	group_name = "entities"
+	component_class_name = "FollowerComponent"
 
-func process_entity(entity: CharacterBody2D, component: FollowerComponent) -> void:
+func _physics_process_entity(delta: float, entity: CharacterBody2D, component: FollowerComponent) -> void:
 	if !is_instance_valid(component.target):
 		return
 	

@@ -1,4 +1,4 @@
-extends Node
+extends Component
 class_name FollowerComponent
 
 @export var target: Entity = null
