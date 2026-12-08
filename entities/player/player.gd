@@ -1,7 +1,6 @@
 extends Entity
 class_name Player
 
-const SPEED = 300.0
 var movement_direction: Vector2 = Vector2()
 
 func _ready() -> void:
@@ -15,11 +14,11 @@ func _physics_process(delta: float) -> void:
 	movement_direction = movement_direction.normalized()
 	
 	if movement_direction:
-		velocity.x = movement_direction.x * SPEED
-		velocity.y = movement_direction.y * SPEED
+		velocity.x = movement_direction.x * movement_speed
+		velocity.y = movement_direction.y * movement_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.y = move_toward(velocity.y, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, movement_speed)
+		velocity.y = move_toward(velocity.y, 0, movement_speed)
 	
 	move_and_slide()
 

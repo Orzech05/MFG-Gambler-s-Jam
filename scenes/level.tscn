@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://c17oqpifidenm" path="res://entities/enemies/base_enemy.tscn" id="3_8c41q"]
 [ext_resource type="PackedScene" uid="uid://dxsejk8n8ojxo" path="res://entities/player/player.tscn" id="5_t1rx8"]
 [ext_resource type="Script" uid="uid://c2fno4m3n2li7" path="res://game/enemy_spawn.gd" id="6_8iemx"]
-[ext_resource type="Script" uid="uid://chw2ixp2fssio" path="res://systems/follower_system.gd" id="7_64w2a"]
 
 [node name="Game" type="Node2D" unique_id=1741785818]
 script = ExtResource("1_klq6b")
@@ -19,9 +18,16 @@ target = NodePath("../World/Player")
 
 [node name="BaseEnemy" parent="World/Enemies" unique_id=1889449697 instance=ExtResource("3_8c41q")]
 position = Vector2(355, 318)
+attack_duration = 0.4
+attack_range = 100.0
+attack_damage = 50.0
+attack_cooldown = 5.0
+minimum_follow_range = 100.0
+maximum_follow_range = 1000.0
 
 [node name="Player" parent="World" unique_id=1032287699 instance=ExtResource("5_t1rx8")]
 position = Vector2(541, 416)
+movement_speed = 300.0
 
 [node name="EnemySpawns" type="Node2D" parent="World" unique_id=419088497]
 
@@ -36,9 +42,3 @@ position = Vector2(699, 51)
 script = ExtResource("6_8iemx")
 radius = 50.0
 metadata/_custom_type_script = "uid://c2fno4m3n2li7"
-
-[node name="Systems" type="Node" parent="." unique_id=1943297284]
-
-[node name="FollowerSystem" type="Node" parent="Systems" unique_id=1301128570]
-script = ExtResource("7_64w2a")
-metadata/_custom_type_script = "uid://chw2ixp2fssio"
