@@ -18,12 +18,6 @@ target = NodePath("../World/Player")
 
 [node name="BaseEnemy" parent="World/Enemies" unique_id=1889449697 instance=ExtResource("3_8c41q")]
 position = Vector2(355, 318)
-attack_duration = 0.4
-attack_range = 100.0
-attack_damage = 50.0
-attack_cooldown = 5.0
-minimum_follow_range = 100.0
-maximum_follow_range = 1000.0
 
 [node name="Player" parent="World" unique_id=1032287699 instance=ExtResource("5_t1rx8")]
 position = Vector2(541, 416)

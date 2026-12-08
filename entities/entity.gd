@@ -4,6 +4,7 @@ class_name Entity
 @export var max_health: float = 100.0
 @export var armor: float = 50
 @export var movement_speed: float = 100.0
+@export var sprite: Sprite2D = null
 
 var health: float
 

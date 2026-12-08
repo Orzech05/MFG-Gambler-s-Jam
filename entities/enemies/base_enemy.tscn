@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://xqawsyafof7x" path="res://entities/enemies/enemy.gd" id="1_20vb3"]
 [ext_resource type="PackedScene" uid="uid://dqfkq7ug5cks5" path="res://entities/entity.tscn" id="1_nwpjw"]
 [ext_resource type="Texture2D" uid="uid://cxm6wx1ek081u" path="res://icon.svg" id="2_nwpjw"]
+[ext_resource type="Script" uid="uid://iqid3jhybl8e" path="res://common/jelly_sprite.gd" id="3_o6qfc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_15w3e"]
 size = Vector2(128, 128)
@@ -10,12 +11,22 @@ size = Vector2(128, 128)
 [node name="BaseEnemy" unique_id=1699053058 instance=ExtResource("1_nwpjw")]
 script = ExtResource("1_20vb3")
 enemy_name = ""
-armor = 50.0
-damage = 50.0
+attack_duration = 0.4
+attack_range = 100.0
+attack_damage = 50.0
+attack_cooldown = 5.0
+minimum_follow_range = 100.0
+maximum_follow_range = 1000.0
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=960981626]
 shape = SubResource("RectangleShape2D_15w3e")
 
-[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=727589965]
+[node name="JellySprite" type="Node2D" parent="." index="1" unique_id=1643950859 node_paths=PackedStringArray("entity", "sprite")]
+script = ExtResource("3_o6qfc")
+entity = NodePath("..")
+sprite = NodePath("Sprite2D")
+metadata/_custom_type_script = "uid://iqid3jhybl8e"
+
+[node name="Sprite2D" type="Sprite2D" parent="JellySprite" index="0" unique_id=727589965]
 position = Vector2(4.7683716e-07, -4.7683716e-07)
 texture = ExtResource("2_nwpjw")
