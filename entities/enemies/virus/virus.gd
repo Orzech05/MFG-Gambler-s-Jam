@@ -21,6 +21,7 @@ func _physics_process(delta: float) -> void:
 		slide()
 		attack_entities()
 	
+	move_and_slide()
 	if attack_on_cooldown: return
 	
 	var distance = global_position.distance_to(target.global_position)
@@ -46,7 +47,6 @@ func _physics_process(delta: float) -> void:
 
 func slide() -> void:
 	velocity = slide_vector
-	move_and_slide()
 
 func attack_entities() -> void:
 	for node in $DamageArea.get_overlapping_bodies():

@@ -8,7 +8,7 @@ class_name JellySprite
 @export var stretch_easing: float = 1
 
 func _process(delta: float) -> void:
-	rotation = lerpf(rotation, entity.velocity.angle(), delta*(7.5/stretch_easing))
+	rotation = lerp_angle(rotation, entity.velocity.angle(), delta*(7.5/stretch_easing))
 	sprite.rotation = -rotation
 	
 	var amount := clampf(entity.velocity.length() / 500.0, 0.0, 1.0)
