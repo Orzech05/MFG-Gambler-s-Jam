@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bmyr1dxnei5qu"]
+
+[ext_resource type="PackedScene" uid="uid://mprvy3y4l7t4" path="res://scenes/base_level.tscn" id="1_fr1um"]
+[ext_resource type="PackedScene" uid="uid://c17oqpifidenm" path="res://entities/enemies/base_enemy.tscn" id="2_v45ci"]
+[ext_resource type="Script" uid="uid://c2fno4m3n2li7" path="res://game/enemy_spawn.gd" id="3_48ne7"]
+
+[node name="Level" unique_id=1422594125 instance=ExtResource("1_fr1um")]
+
+[node name="BaseEnemy" parent="World/Enemies" parent_id_path=PackedInt32Array(960191176) index="0" unique_id=1699053058 instance=ExtResource("2_v45ci")]
+position = Vector2(355, 318)
+
+[node name="EnemySpawn" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="0" unique_id=1082381124]
+position = Vector2(1027, 329)
+script = ExtResource("3_48ne7")
+radius = 300.0
+metadata/_custom_type_script = "uid://c2fno4m3n2li7"
+
+[node name="EnemySpawn2" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="1" unique_id=1161464193]
+position = Vector2(699, 51)
+script = ExtResource("3_48ne7")
+radius = 50.0
+metadata/_custom_type_script = "uid://c2fno4m3n2li7"
