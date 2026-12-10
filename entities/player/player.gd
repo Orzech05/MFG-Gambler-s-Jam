@@ -3,6 +3,9 @@ class_name Player
 
 var movement_direction: Vector2 = Vector2()
 
+@export var iseconds: float = 0.5
+var _invincible: bool = false
+
 func _ready() -> void:
 	super._ready()
 	
@@ -25,3 +28,13 @@ func _physics_process(delta: float) -> void:
 func _exit_tree() -> void:
 	if GameManager.player == self:
 		GameManager.player = null
+
+func take_damage(amount: float):
+	if _invincible: return
+	_invincible = true
+	
+	super.take_damage(amount)
+	GameManager.player_health_update.emit(health)
+	
+	await get_tree().create_timer(iseconds).timeout
+	_invincible = false

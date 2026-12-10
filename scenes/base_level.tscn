@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://ddjckacc4b1tn" path="res://scenes/level.gd" id="1_oox4p"]
 [ext_resource type="PackedScene" uid="uid://0k7bf56y0257" path="res://game/camera_2d.tscn" id="2_k2uud"]
 [ext_resource type="PackedScene" uid="uid://dxsejk8n8ojxo" path="res://entities/player/player.tscn" id="3_3aqo6"]
+[ext_resource type="PackedScene" uid="uid://dvwuob3h2jnbp" path="res://ui/player_interface.tscn" id="4_oox4p"]
 
 [node name="Level" type="Node2D" unique_id=1422594125]
 script = ExtResource("1_oox4p")
 metadata/_custom_type_script = "uid://ddjckacc4b1tn"
 
-[node name="Camera2D" parent="." unique_id=1431602614 node_paths=PackedStringArray("target") instance=ExtResource("2_k2uud")]
-target = NodePath("")
+[node name="Camera2D" parent="." unique_id=1431602614 instance=ExtResource("2_k2uud")]
 
 [node name="World" type="Node2D" parent="." unique_id=1297348249]
 
@@ -19,3 +19,7 @@ movement_speed = 300.0
 [node name="Enemies" type="Node2D" parent="World" unique_id=960191176]
 
 [node name="EnemySpawns" type="Node2D" parent="World" unique_id=419088497]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1479235316]
+
+[node name="PlayerInterface" parent="CanvasLayer" unique_id=550417449 instance=ExtResource("4_oox4p")]
