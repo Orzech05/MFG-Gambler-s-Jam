@@ -19,9 +19,8 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n57ph"]
 size = Vector2(160, 100)
 
-[node name="Player" type="CharacterBody2D" unique_id=1032287699 node_paths=PackedStringArray("sprite")]
+[node name="Player" type="CharacterBody2D" unique_id=1032287699]
 script = ExtResource("1_symyc")
-sprite = NodePath("Sprite2D")
 metadata/_custom_type_script = "uid://d0bxeo6n7f4hx"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543052289]

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dqfkq7ug5cks5" path="res://entities/entity.tscn" id="1_7klv6"]
 [ext_resource type="Script" uid="uid://dqt1wr4bledxk" path="res://entities/core/core.gd" id="2_byto7"]
 [ext_resource type="Texture2D" uid="uid://ng3fd8ttdcex" path="res://entities/core/core.png" id="3_jjbu7"]
+[ext_resource type="Script" uid="uid://dk283kl03grup" path="res://game/player_spawn.gd" id="4_mvnwf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48ne7"]
 size = Vector2(496, 499)
@@ -23,3 +24,7 @@ shape = SubResource("RectangleShape2D_48ne7")
 [node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=446139557]
 z_index = -1
 texture = ExtResource("3_jjbu7")
+
+[node name="PlayerSpawn" type="Node2D" parent="." index="2" unique_id=973633734]
+script = ExtResource("4_mvnwf")
+metadata/_custom_type_script = "uid://dk283kl03grup"

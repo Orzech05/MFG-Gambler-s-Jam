@@ -11,6 +11,8 @@ func _ready() -> void:
 	super._ready()
 	
 	GameManager.player = self
+	GameManager.player_health_update.emit(health)
+	GameManager.player_spawned.emit()
 
 func _physics_process(delta: float) -> void:
 	movement_direction.x = Input.get_axis("move_left", "move_right")
@@ -47,6 +49,10 @@ func take_damage(amount: float):
 	
 	await get_tree().create_timer(iseconds).timeout
 	_invincible = false
+
+func die():
+	GameManager.player_died.emit(GameManager.save_player_stats(self))
+	super.die()
 
 func _input(event: InputEvent) -> void:
 	if (event.is_action_pressed("attack_primary")):

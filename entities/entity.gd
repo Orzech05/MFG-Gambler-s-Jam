@@ -13,7 +13,7 @@ func _ready():
 
 func take_damage(amount: float):
 	health -= amount
-
+	
 	if health <= 0:
 		die()
 

@@ -29,6 +29,7 @@ window/stretch/aspect="expand"
 entities=""
 enemies=""
 enemy_spawns=""
+player_spawns=""
 
 [input]
 
