@@ -27,6 +27,7 @@ position = Vector2(4, 0)
 texture = ExtResource("2_cse4q")
 
 [node name="DamageArea" type="Area2D" parent="." index="2" unique_id=1536011497]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=1708384937]
 shape = SubResource("CircleShape2D_n57ph")

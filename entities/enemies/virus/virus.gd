@@ -10,7 +10,7 @@ var slide_vector: Vector2
 var following: bool = true
 
 func _ready() -> void:
-	target = GameManager.player
+	target = GameManager.core
 
 func _physics_process(delta: float) -> void:
 	if !is_instance_valid(target): return
@@ -25,7 +25,13 @@ func _physics_process(delta: float) -> void:
 	if attack_on_cooldown: return
 	
 	var distance = global_position.distance_to(target.global_position)
-	if distance >= attack_range:
+	
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i).get_collider()
+		if collision == target:
+			attacking = true
+	
+	if distance >= attack_range and !attacking:
 		return
 	
 	attack_on_cooldown = true

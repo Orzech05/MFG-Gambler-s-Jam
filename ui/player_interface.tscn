@@ -5,6 +5,16 @@
 
 [sub_resource type="Theme" id="Theme_n57ph"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_221b7"]
+bg_color = Color(0.9789142, 0.44208902, 1, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k82b1"]
+bg_color = Color(0.98039216, 0.44313726, 1, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
 [node name="PlayerInterface" type="Control" unique_id=550417449]
 layout_mode = 3
 anchors_preset = 15
@@ -44,3 +54,22 @@ size_flags_vertical = 4
 value = 100.0
 script = ExtResource("2_221b7")
 tracked_signal_name = "player_health_update"
+
+[node name="CoreHealthBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=568818118]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CoreHealthBar" unique_id=1676602229]
+layout_mode = 2
+text = "Core health"
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/CoreHealthBar" unique_id=1562065727]
+custom_minimum_size = Vector2(300, 0)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_221b7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_k82b1")
+max_value = 2000.0
+value = 2000.0
+script = ExtResource("2_221b7")
+tracked_signal_name = "core_health_update"

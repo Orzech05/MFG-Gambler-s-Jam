@@ -1,7 +1,9 @@
 extends Node
 
+signal core_health_update(value);
 signal player_health_update(value);
 
+var core: Core = null
 var player: Player = null
 var camera: Camera2D = null
 
