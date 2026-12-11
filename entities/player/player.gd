@@ -47,3 +47,12 @@ func take_damage(amount: float):
 	
 	await get_tree().create_timer(iseconds).timeout
 	_invincible = false
+
+func _input(event: InputEvent) -> void:
+	if (event.is_action_pressed("attack_primary")):
+		for weapon: Weapon in $PrimaryWeapons.get_children():
+			weapon.activate()
+	
+	if (event.is_action_pressed("attack_secondary")):
+		for weapon: Weapon in $SecondaryWeapons.get_children():
+			weapon.activate()

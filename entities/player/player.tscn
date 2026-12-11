@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxsejk8n8ojxo"]
 
 [ext_resource type="Script" uid="uid://d0bxeo6n7f4hx" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="Script" uid="uid://cq1mi62v37kvv" path="res://weapons/basic_melee.gd" id="2_abrql"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d2o7q"]
 radius = 30.016663
@@ -15,6 +16,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n57ph"]
+size = Vector2(160, 100)
+
 [node name="Player" type="CharacterBody2D" unique_id=1032287699 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_symyc")
 sprite = NodePath("Sprite2D")
@@ -25,3 +29,21 @@ shape = SubResource("CircleShape2D_d2o7q")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957739568]
 texture = SubResource("GradientTexture2D_15w3e")
+
+[node name="PrimaryWeapons" type="Node2D" parent="." unique_id=510539]
+
+[node name="BasicMelee" type="Node2D" parent="PrimaryWeapons" unique_id=1934972702 node_paths=PackedStringArray("hitbox")]
+script = ExtResource("2_abrql")
+hitbox = NodePath("Area2D")
+base_damage = 1.0
+base_cooldown = 0.5
+metadata/_custom_type_script = "uid://cq1mi62v37kvv"
+
+[node name="Area2D" type="Area2D" parent="PrimaryWeapons/BasicMelee" unique_id=1714567849]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PrimaryWeapons/BasicMelee/Area2D" unique_id=1125364072]
+position = Vector2(70, 0)
+shape = SubResource("RectangleShape2D_n57ph")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="SecondaryWeapons" type="Node2D" parent="." unique_id=1936819506]
