@@ -12,6 +12,10 @@ func _ready() -> void:
 	
 	GameManager.player_spawned.connect(_init_player)
 	GameManager.wave_manager.read_wavelist(wave_data.data)
+	
+	GameManager.core_died.connect(func():
+		camera.target = GameManager.core
+	)
 
 func _init_player() -> void:
 	camera.target = GameManager.player

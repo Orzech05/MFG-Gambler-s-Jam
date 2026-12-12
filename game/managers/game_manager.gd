@@ -3,12 +3,12 @@ extends Node
 @warning_ignore_start("unused_signal")
 signal player_spawned();
 signal player_died(vars: Dictionary);
-signal player_health_update(value);
+signal player_health_update(current_health, max_health);
 
 signal enemy_spawned();
 signal enemy_died();
 
-signal core_health_update(value);
+signal core_health_update(current_health, max_health);
 signal core_died();
 
 signal wave_spawned(wave_number: int);

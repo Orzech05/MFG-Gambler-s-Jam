@@ -4,9 +4,73 @@
 [ext_resource type="Script" uid="uid://dqt1wr4bledxk" path="res://entities/core/core.gd" id="2_byto7"]
 [ext_resource type="Texture2D" uid="uid://ng3fd8ttdcex" path="res://entities/core/core.png" id="3_jjbu7"]
 [ext_resource type="Script" uid="uid://dk283kl03grup" path="res://game/player_spawn.gd" id="4_mvnwf"]
+[ext_resource type="AudioStream" uid="uid://dso5kwm52gspl" path="res://entities/core/core_exploding.mp3" id="5_inwav"]
+[ext_resource type="Texture2D" uid="uid://bl66x8i16jhmw" path="res://entities/core/core_shards.png" id="6_inwav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48ne7"]
 size = Vector2(496, 499)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v0d67"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_xvvvl"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xgfgq"]
+gradient = SubResource("Gradient_xvvvl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_inwav"]
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = -1000.0
+initial_velocity_max = 1000.0
+angular_velocity_min = -20.000015
+angular_velocity_max = 19.999983
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = 99.99999
+tangential_accel_max = 99.99999
+damping_min = 0.040000003
+damping_max = 0.040000003
+scale_max = 2.0
+color_ramp = SubResource("GradientTexture1D_xgfgq")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.009999977
+anim_offset_max = 1.0
+
+[sub_resource type="Gradient" id="Gradient_inwav"]
+offsets = PackedFloat32Array(0, 0.49275362, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_esak6"]
+gradient = SubResource("Gradient_inwav")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xgfgq"]
+particle_flag_disable_z = true
+particle_flag_damping_as_friction = true
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = -2000.0
+initial_velocity_max = 2000.0
+angular_velocity_min = -20.000015
+angular_velocity_max = 19.999983
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = 99.99999
+tangential_accel_max = 99.99999
+damping_min = 0.040000003
+damping_max = 0.040000003
+scale_min = 5.0
+scale_max = 5.0
+color_ramp = SubResource("GradientTexture1D_esak6")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.39999998
+anim_offset_max = 1.0
 
 [node name="Core" unique_id=1699053058 instance=ExtResource("1_7klv6")]
 collision_layer = 2
@@ -28,3 +92,27 @@ texture = ExtResource("3_jjbu7")
 [node name="PlayerSpawn" type="Node2D" parent="." index="2" unique_id=973633734]
 script = ExtResource("4_mvnwf")
 metadata/_custom_type_script = "uid://dk283kl03grup"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1781185153]
+stream = ExtResource("5_inwav")
+
+[node name="ScatterParticles" type="GPUParticles2D" parent="." index="4" unique_id=1612751814]
+material = SubResource("CanvasItemMaterial_v0d67")
+emitting = false
+amount = 150
+texture = ExtResource("6_inwav")
+lifetime = 20.0
+one_shot = true
+preprocess = 0.12
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_inwav")
+
+[node name="ImpactParticles" type="GPUParticles2D" parent="." index="5" unique_id=874442576]
+material = SubResource("CanvasItemMaterial_v0d67")
+emitting = false
+amount = 30
+texture = ExtResource("6_inwav")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_xgfgq")

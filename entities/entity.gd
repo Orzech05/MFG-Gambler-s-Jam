@@ -6,6 +6,8 @@ class_name Entity
 @export var movement_speed: float = 100.0
 
 var health: float
+var _invincible: bool = false
+var _dying: bool = false
 
 func _ready():
 	health = max_health
@@ -14,7 +16,8 @@ func _ready():
 func take_damage(amount: float):
 	health -= amount
 	
-	if health <= 0:
+	if health <= 0 and !_dying:
+		_dying = true
 		die()
 
 func heal(amount: float):
