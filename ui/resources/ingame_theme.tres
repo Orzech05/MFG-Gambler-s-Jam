@@ -7,10 +7,11 @@
 [resource]
 default_font = SubResource("SystemFont_ujabu")
 default_font_size = 32
-MarginContainer/constants/margin_bottom = 16
-MarginContainer/constants/margin_left = 16
-MarginContainer/constants/margin_right = 16
-MarginContainer/constants/margin_top = 16
+MarginContainer/constants/margin_bottom = 8
+MarginContainer/constants/margin_left = 8
+MarginContainer/constants/margin_right = 8
+MarginContainer/constants/margin_top = 8
 Panel/styles/panel = ExtResource("1_a6j2p")
+PanelContainer/styles/panel = ExtResource("1_a6j2p")
 ProgressBar/styles/background = ExtResource("1_a6j2p")
 ProgressBar/styles/fill = ExtResource("1_a6j2p")

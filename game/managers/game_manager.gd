@@ -3,9 +3,17 @@ extends Node
 @warning_ignore_start("unused_signal")
 signal player_spawned();
 signal player_died(vars: Dictionary);
+signal player_health_update(value);
+
+signal enemy_spawned();
+signal enemy_died();
 
 signal core_health_update(value);
-signal player_health_update(value);
+signal core_died();
+
+signal wave_spawned(wave_number: int);
+signal total_waves(total: int);
+signal wave_intermission_tick(value: int, max_value: int);
 @warning_ignore_restore("unused_signal")
 
 var wave_manager: WaveManager = null

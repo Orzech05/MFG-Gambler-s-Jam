@@ -15,3 +15,8 @@ class_name Enemy
 func _ready() -> void:
 	super._ready()
 	add_to_group("enemies")
+	GameManager.enemy_spawned.emit()
+
+func die():
+	GameManager.enemy_died.emit()
+	super.die()

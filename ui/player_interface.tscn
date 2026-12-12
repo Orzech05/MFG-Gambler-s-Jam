@@ -2,8 +2,20 @@
 
 [ext_resource type="Theme" uid="uid://d06laich373ch" path="res://ui/resources/ingame_theme.tres" id="1_hnui3"]
 [ext_resource type="Script" uid="uid://b4qvgcdehq7nl" path="res://ui/progress_bar.gd" id="2_221b7"]
+[ext_resource type="Script" uid="uid://dn1j5brp1tnud" path="res://ui/wave_counter.gd" id="3_5xieb"]
+[ext_resource type="Script" uid="uid://ti1ralv7oyj6" path="res://ui/enemy_counter.gd" id="4_4o4iy"]
 
 [sub_resource type="Theme" id="Theme_n57ph"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5xieb"]
+bg_color = Color(1, 0.38039216, 0.38039216, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4o4iy"]
+bg_color = Color(1, 0.38, 0.38, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_221b7"]
 bg_color = Color(0.9789142, 0.44208902, 1, 0.5647059)
@@ -12,6 +24,16 @@ corner_radius_bottom_right = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k82b1"]
 bg_color = Color(0.98039216, 0.44313726, 1, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_41o2c"]
+bg_color = Color(0.9999997, 0.48688006, 0.18223986, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2c8j"]
+bg_color = Color(1, 0.4862745, 0.18039216, 0.5647059)
 corner_radius_top_left = 25
 corner_radius_bottom_right = 25
 
@@ -26,43 +48,52 @@ theme = ExtResource("1_hnui3")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2040707052]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -81.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 theme = SubResource("Theme_n57ph")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1405832366]
+[node name="HealthContainer" type="PanelContainer" parent="MarginContainer" unique_id=44900728]
 layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 8
 
-[node name="HealthBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1675403739]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HealthContainer" unique_id=1192317599]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=155085709]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HealthContainer/MarginContainer" unique_id=1405832366]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="HealthBar" type="HBoxContainer" parent="MarginContainer/HealthContainer/MarginContainer/VBoxContainer" unique_id=1675403739]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HealthContainer/MarginContainer/VBoxContainer/HealthBar" unique_id=155085709]
 layout_mode = 2
 text = "Health "
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=780919432]
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HealthContainer/MarginContainer/VBoxContainer/HealthBar" unique_id=780919432]
 custom_minimum_size = Vector2(300, 0)
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_5xieb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4o4iy")
 value = 100.0
 script = ExtResource("2_221b7")
 tracked_signal_name = "player_health_update"
 
-[node name="CoreHealthBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=568818118]
+[node name="CoreHealthBar" type="HBoxContainer" parent="MarginContainer/HealthContainer/MarginContainer/VBoxContainer" unique_id=568818118]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/CoreHealthBar" unique_id=1676602229]
+[node name="Label" type="Label" parent="MarginContainer/HealthContainer/MarginContainer/VBoxContainer/CoreHealthBar" unique_id=1676602229]
 layout_mode = 2
-text = "Core health"
+text = "Core     "
 
-[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/CoreHealthBar" unique_id=1562065727]
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HealthContainer/MarginContainer/VBoxContainer/CoreHealthBar" unique_id=1562065727]
 custom_minimum_size = Vector2(300, 0)
 clip_contents = true
 layout_mode = 2
@@ -73,3 +104,42 @@ max_value = 2000.0
 value = 2000.0
 script = ExtResource("2_221b7")
 tracked_signal_name = "core_health_update"
+
+[node name="WaveContainer" type="PanelContainer" parent="MarginContainer" unique_id=1682857449]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/WaveContainer" unique_id=445561504]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/WaveContainer/MarginContainer" unique_id=1490169819]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="WaveCounter" type="Label" parent="MarginContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=784789510]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Wave: 0/11"
+script = ExtResource("3_5xieb")
+
+[node name="IntermissionProgressBar" type="ProgressBar" parent="MarginContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=81224141]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_41o2c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c2c8j")
+show_percentage = false
+script = ExtResource("2_221b7")
+tracked_signal_name = "wave_intermission_tick"
+reversed = true
+
+[node name="EnemyCounter" type="Label" parent="MarginContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=671950338]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Enemies: 0"
+script = ExtResource("4_4o4iy")
