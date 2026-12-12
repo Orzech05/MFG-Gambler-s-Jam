@@ -10,6 +10,7 @@ var slide_vector: Vector2
 var following: bool = true
 
 func _ready() -> void:
+	super._ready()
 	target = GameManager.core
 
 func _physics_process(delta: float) -> void:

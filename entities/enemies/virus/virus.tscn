@@ -19,6 +19,7 @@ attack_range = 150.0
 attack_damage = 10.0
 minimum_follow_range = 250.0
 maximum_follow_range = 2000.0
+max_health = 20.0
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=960981626]
 shape = SubResource("CircleShape2D_jm4vq")

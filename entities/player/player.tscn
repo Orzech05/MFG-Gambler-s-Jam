@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://dxsejk8n8ojxo"]
 
 [ext_resource type="Script" uid="uid://d0bxeo6n7f4hx" path="res://entities/player/player.gd" id="1_symyc"]
-[ext_resource type="Script" uid="uid://cq1mi62v37kvv" path="res://weapons/basic_melee.gd" id="2_abrql"]
+[ext_resource type="Script" uid="uid://cq1mi62v37kvv" path="res://weapons/slash/slash.gd" id="2_abrql"]
+[ext_resource type="Texture2D" uid="uid://b3sfvin2bsoji" path="res://weapons/slash/slash_attack.png" id="3_sglur"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d2o7q"]
 radius = 30.016663
 
 [sub_resource type="Gradient" id="Gradient_symyc"]
-offsets = PackedFloat32Array(0.92168677, 1)
-colors = PackedColorArray(1, 0.40856233, 0.53335387, 1, 0.54269326, 0, 0.09910657, 0)
+offsets = PackedFloat32Array(0.70958084, 0.92168677, 1)
+colors = PackedColorArray(1, 0.8212882, 0.6822451, 1, 1, 0.93, 0.95916665, 1, 0.54269326, 0, 0.09910657, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_15w3e"]
 gradient = SubResource("Gradient_symyc")
@@ -19,6 +20,70 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n57ph"]
 size = Vector2(160, 100)
 
+[sub_resource type="Animation" id="Animation_bls4j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sglur"]
+_data = {
+&"RESET": SubResource("Animation_bls4j")
+}
+
+[sub_resource type="Animation" id="Animation_abrql"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5707964]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.11666667, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bls4j"]
+_data = {
+&"slash_attack": SubResource("Animation_abrql")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=1032287699]
 script = ExtResource("1_symyc")
 metadata/_custom_type_script = "uid://d0bxeo6n7f4hx"
@@ -27,22 +92,34 @@ metadata/_custom_type_script = "uid://d0bxeo6n7f4hx"
 shape = SubResource("CircleShape2D_d2o7q")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957739568]
+z_index = 2
 texture = SubResource("GradientTexture2D_15w3e")
 
 [node name="PrimaryWeapons" type="Node2D" parent="." unique_id=510539]
 
-[node name="BasicMelee" type="Node2D" parent="PrimaryWeapons" unique_id=1934972702 node_paths=PackedStringArray("hitbox")]
+[node name="Slash" type="Node2D" parent="PrimaryWeapons" unique_id=1934972702 node_paths=PackedStringArray("hitbox", "attack_animation")]
 script = ExtResource("2_abrql")
 hitbox = NodePath("Area2D")
-base_damage = 1.0
+attack_animation = NodePath("AnimationPlayer")
+base_damage = 10.0
 base_cooldown = 0.5
 metadata/_custom_type_script = "uid://cq1mi62v37kvv"
 
-[node name="Area2D" type="Area2D" parent="PrimaryWeapons/BasicMelee" unique_id=1714567849]
+[node name="Area2D" type="Area2D" parent="PrimaryWeapons/Slash" unique_id=1714567849]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PrimaryWeapons/BasicMelee/Area2D" unique_id=1125364072]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PrimaryWeapons/Slash/Area2D" unique_id=1125364072]
 position = Vector2(70, 0)
 shape = SubResource("RectangleShape2D_n57ph")
 debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="PrimaryWeapons/Slash/Area2D" unique_id=452305396]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+texture = ExtResource("3_sglur")
+offset = Vector2(56, -53)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PrimaryWeapons/Slash" unique_id=1118704747]
+libraries/ = SubResource("AnimationLibrary_sglur")
+libraries/Weapons = SubResource("AnimationLibrary_bls4j")
 
 [node name="SecondaryWeapons" type="Node2D" parent="." unique_id=1936819506]
