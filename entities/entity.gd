@@ -19,14 +19,3 @@ func take_damage(amount: float):
 
 func die():
 	queue_free()
-
-func follow_target(target: Entity, speed: float, min_distance: float, max_distance: float):
-	if !is_instance_valid(target):
-		return
-	
-	var distance = global_position.distance_to(target.global_position)
-	if distance >= max_distance or distance <= min_distance:
-		return
-	
-	velocity = global_position.direction_to(target.global_position)*speed
-	move_and_slide()

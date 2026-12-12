@@ -1,5 +1,5 @@
+extends RigidBodyEntity
 class_name Enemy
-extends Entity
 
 @export var enemy_name : String
 

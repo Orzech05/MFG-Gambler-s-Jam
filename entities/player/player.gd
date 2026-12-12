@@ -4,7 +4,7 @@ class_name Player
 var movement_direction: Vector2 = Vector2()
 
 @export var iseconds: float = 0.5
-@export var push_force: float = 100
+@export var push_force: float = 1000
 var _invincible: bool = false
 
 func _ready() -> void:
@@ -26,8 +26,8 @@ func _physics_process(_delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, movement_speed)
 		velocity.y = move_toward(velocity.y, 0, movement_speed)
 	
-	move_and_slide()
 	_push_enemies()
+	move_and_slide()
 
 func _exit_tree() -> void:
 	if GameManager.player == self:
@@ -36,9 +36,9 @@ func _exit_tree() -> void:
 func _push_enemies():
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
-		var node = collision.get_collider()
-		if node is Enemy:
-			node.velocity = (collision.get_normal() * -push_force)
+		var body = collision.get_collider()
+		if body is Enemy:
+			body.apply_force(collision.get_normal() * -push_force)
 
 func take_damage(amount: float):
 	if _invincible: return

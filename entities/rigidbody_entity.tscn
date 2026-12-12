@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://5bmb54odxgnh"]
+
+[ext_resource type="Script" uid="uid://o6roquj3yyl8" path="res://entities/rigidbody_entity.gd" id="1_ml8ma"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_15w3e"]
+
+[node name="Entity" type="RigidBody2D" unique_id=898343211]
+gravity_scale = 0.0
+linear_damp = 2.0
+angular_damp = 100.0
+script = ExtResource("1_ml8ma")
+metadata/_custom_type_script = "uid://o6roquj3yyl8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960981626]
+shape = SubResource("CircleShape2D_15w3e")

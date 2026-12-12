@@ -85,6 +85,7 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1032287699]
+motion_mode = 1
 script = ExtResource("1_symyc")
 metadata/_custom_type_script = "uid://d0bxeo6n7f4hx"
 
@@ -101,11 +102,12 @@ texture = SubResource("GradientTexture2D_15w3e")
 script = ExtResource("2_abrql")
 hitbox = NodePath("Area2D")
 attack_animation = NodePath("AnimationPlayer")
-base_damage = 10.0
-base_cooldown = 0.5
+base_damage = 5.0
+base_cooldown = 0.25
 metadata/_custom_type_script = "uid://cq1mi62v37kvv"
 
 [node name="Area2D" type="Area2D" parent="PrimaryWeapons/Slash" unique_id=1714567849]
+collision_mask = 257
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PrimaryWeapons/Slash/Area2D" unique_id=1125364072]
 position = Vector2(70, 0)

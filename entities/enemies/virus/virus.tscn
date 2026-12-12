@@ -11,20 +11,22 @@ radius = 37.0
 radius = 29.0
 
 [node name="Virus" unique_id=1699053058 instance=ExtResource("1_20205")]
-motion_mode = 0
 script = ExtResource("2_7x3g4")
 dash_attack_speed = 600.0
 enemy_name = "Virus"
-attack_range = 150.0
+attack_duration = 0.4
+attack_range = 250.0
 attack_damage = 10.0
+attack_cooldown = 5.0
 minimum_follow_range = 250.0
 maximum_follow_range = 2000.0
 max_health = 20.0
+movement_speed = 200.0
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=960981626]
 shape = SubResource("CircleShape2D_jm4vq")
 
-[node name="Sprite2D" parent="JellySprite" parent_id_path=PackedInt32Array(1643950859) index="0" unique_id=727589965]
+[node name="Sprite2D" parent="JellySprite" parent_id_path=PackedInt32Array(972093714) index="0" unique_id=842425989]
 position = Vector2(4, 0)
 texture = ExtResource("2_cse4q")
 

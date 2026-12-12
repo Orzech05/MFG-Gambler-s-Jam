@@ -5,7 +5,6 @@ class_name Virus
 
 var attack_on_cooldown: bool = false
 var attacking: bool = false
-var slide_vector: Vector2
 
 var following: bool = true
 
@@ -19,16 +18,13 @@ func _physics_process(_delta: float) -> void:
 		follow_target(target, movement_speed, minimum_follow_range, maximum_follow_range)
 	
 	if attacking:
-		slide()
 		attack_entities()
 	
-	move_and_slide()
 	if attack_on_cooldown: return
 	
 	var distance = global_position.distance_to(target.global_position)
 	
-	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i).get_collider()
+	for collision in get_colliding_bodies():
 		if collision == target:
 			attacking = true
 	
@@ -38,10 +34,11 @@ func _physics_process(_delta: float) -> void:
 	attack_on_cooldown = true
 	attacking = true
 	following = false
-	collision_layer = 0
+	collision_layer = 9
 	collision_mask = 0
 	
-	slide_vector = global_position.direction_to(target.global_position)*dash_attack_speed
+	var slide_vector = global_position.direction_to(target.global_position)*dash_attack_speed
+	apply_impulse(slide_vector)
 	
 	await get_tree().create_timer(attack_duration).timeout
 	attacking = false
@@ -51,9 +48,6 @@ func _physics_process(_delta: float) -> void:
 	
 	await get_tree().create_timer(attack_cooldown-attack_duration).timeout
 	attack_on_cooldown = false
-
-func slide() -> void:
-	velocity = slide_vector
 
 func attack_entities() -> void:
 	for node in $DamageArea.get_overlapping_bodies():
