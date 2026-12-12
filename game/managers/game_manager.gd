@@ -8,6 +8,8 @@ signal core_health_update(value);
 signal player_health_update(value);
 @warning_ignore_restore("unused_signal")
 
+var wave_manager: WaveManager = null
+
 var world: Node2D = null
 var core: Core = null
 var player: Player = null
@@ -15,28 +17,8 @@ var camera: Camera2D = null
 
 var enemy_container: Node2D = null
 
-@onready var virus = preload("res://entities/enemies/virus/virus.tscn")
-
 func _ready() -> void:
 	await get_tree().process_frame
-	
-	var spawns = get_tree().get_nodes_in_group("enemy_spawns")
-	
-	for spawn in spawns:
-		spawn.spawn_enemy(virus)
-		spawn.spawn_enemy(virus)
-	
-	loop_spawn_enemy()
-
-func loop_spawn_enemy():
-	while true:
-		var spawns = get_tree().get_nodes_in_group("enemy_spawns")
-		for spawn in spawns:
-			spawn.spawn_enemy(virus)
-			spawn.spawn_enemy(virus)
-		
-		await get_tree().create_timer(10).timeout
-		print(GameManager.enemy_container.get_child_count())
 
 func save_player_stats(player_instance: Player) -> Dictionary:
 	var stats = {}

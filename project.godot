@@ -84,6 +84,11 @@ dash={
 ]
 }
 
+[input_devices]
+
+sensors/default_gravity_vector=Vector3(0, 0, 0)
+sensors/default_gravity=0.0
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

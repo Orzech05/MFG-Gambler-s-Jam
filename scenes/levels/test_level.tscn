@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://mprvy3y4l7t4" path="res://scenes/base_level.tscn" id="1_fr1um"]
 [ext_resource type="Script" uid="uid://cvxs3b2rp7kk8" path="res://scenes/levels/debug_level.gd" id="2_48ne7"]
+[ext_resource type="Script" uid="uid://cdsa834khldxm" path="res://data/waves/wavedata_l1.gd" id="3_6xh4u"]
 [ext_resource type="Script" uid="uid://c2fno4m3n2li7" path="res://game/enemy_spawn.gd" id="3_48ne7"]
 [ext_resource type="PackedScene" uid="uid://cajaiu3urjdey" path="res://entities/core/core.tscn" id="5_48ne7"]
 
 [node name="Level" unique_id=1422594125 instance=ExtResource("1_fr1um")]
 script = ExtResource("2_48ne7")
 debug_collisions = false
+wave_data = ExtResource("3_6xh4u")
 
 [node name="Camera2D" parent="." index="0" unique_id=1431602614]
 zoom = Vector2(0.5, 0.5)
