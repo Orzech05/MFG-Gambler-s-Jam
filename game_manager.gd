@@ -1,10 +1,12 @@
 extends Node
 
+@warning_ignore_start("unused_signal")
 signal player_spawned();
 signal player_died(vars: Dictionary);
 
 signal core_health_update(value);
 signal player_health_update(value);
+@warning_ignore_restore("unused_signal")
 
 var world: Node2D = null
 var core: Core = null
@@ -36,15 +38,15 @@ func loop_spawn_enemy():
 		await get_tree().create_timer(10).timeout
 		print(GameManager.enemy_container.get_child_count())
 
-func save_player_stats(player: Player) -> Dictionary:
+func save_player_stats(player_instance: Player) -> Dictionary:
 	var stats = {}
-	stats["i_seconds"]= player.iseconds;
-	stats["push_force"]= player.push_force;
-	stats["max_health"]= player.max_health;
-	stats["movement_speed"]= player.movement_speed;
+	stats["i_seconds"]= player_instance.iseconds;
+	stats["push_force"]= player_instance.push_force;
+	stats["max_health"]= player_instance.max_health;
+	stats["movement_speed"]= player_instance.movement_speed;
 	
 	return stats
 
-func load_player_stats(player: Player, stats: Dictionary) -> void:
+func load_player_stats(player_instance: Player, stats: Dictionary) -> void:
 	for property_name in stats:
-		player.set(property_name, stats[property_name])
+		player_instance.set(property_name, stats[property_name])

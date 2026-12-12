@@ -14,7 +14,7 @@ func _ready() -> void:
 	GameManager.player_health_update.emit(health)
 	GameManager.player_spawned.emit()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	movement_direction.x = Input.get_axis("move_left", "move_right")
 	movement_direction.y = Input.get_axis("move_up", "move_down")
 	movement_direction = movement_direction.normalized()

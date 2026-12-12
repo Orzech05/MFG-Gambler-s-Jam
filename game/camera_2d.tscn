@@ -3,5 +3,6 @@
 [ext_resource type="Script" uid="uid://cup27j0qm0xsw" path="res://game/camera_2d.gd" id="1_qnfst"]
 
 [node name="Camera2D" type="Camera2D" unique_id=1431602614]
+physics_interpolation_mode = 2
 position_smoothing_enabled = true
 script = ExtResource("1_qnfst")

@@ -13,7 +13,7 @@ func _ready() -> void:
 	super._ready()
 	target = GameManager.core
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if !is_instance_valid(target): return
 	if following:
 		follow_target(target, movement_speed, minimum_follow_range, maximum_follow_range)
