@@ -17,5 +17,9 @@ func take_damage(amount: float):
 	if health <= 0:
 		die()
 
+func heal(amount: float):
+	if health >= max_health: return
+	health = min(health+amount, max_health)
+
 func die():
 	queue_free()

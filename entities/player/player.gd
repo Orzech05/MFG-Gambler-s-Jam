@@ -5,10 +5,13 @@ var movement_direction: Vector2 = Vector2()
 
 @export var iseconds: float = 0.5
 @export var push_force: float = 1000
+@export var health_regen: float = 2
+@export var health_regen_rate: float = 2
 var _invincible: bool = false
 
 func _ready() -> void:
 	super._ready()
+	_bind_health_regeneration()
 	
 	GameManager.player = self
 	GameManager.player_health_update.emit(health)
@@ -49,6 +52,15 @@ func take_damage(amount: float):
 	
 	await get_tree().create_timer(iseconds).timeout
 	_invincible = false
+
+func _bind_health_regeneration():
+	while true:
+		await get_tree().create_timer(health_regen_rate).timeout
+		heal(health_regen)
+
+func heal(amount: float):
+	super.heal(amount)
+	GameManager.player_health_update.emit(health)
 
 func die():
 	GameManager.player_died.emit(GameManager.save_player_stats(self))
