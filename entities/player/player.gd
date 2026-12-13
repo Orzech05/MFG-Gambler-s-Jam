@@ -2,6 +2,7 @@ extends Entity
 class_name Player
 
 var movement_direction: Vector2 = Vector2()
+@onready var ability_manager = $"AbilityManager"
 
 @export var iseconds: float = 0.5
 @export var push_force: float = 1000
@@ -62,14 +63,5 @@ func heal(amount: float):
 	GameManager.player_health_update.emit(health, max_health)
 
 func die():
-	GameManager.player_died.emit(GameManager.save_player_stats(self))
+	GameManager.player_died.emit(GameManager.player_manager.save_player_stats(self))
 	super.die()
-
-func _input(event: InputEvent) -> void:
-	if (event.is_action_pressed("attack_primary")):
-		for weapon: Weapon in $PrimaryWeapons.get_children():
-			weapon.activate()
-	
-	if (event.is_action_pressed("attack_secondary")):
-		for weapon: Weapon in $SecondaryWeapons.get_children():
-			weapon.activate()

@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://ddjckacc4b1tn" path="res://scenes/level.gd" id="1_oox4p"]
 [ext_resource type="PackedScene" uid="uid://0k7bf56y0257" path="res://game/camera_2d.tscn" id="2_k2uud"]
 [ext_resource type="PackedScene" uid="uid://dxsejk8n8ojxo" path="res://entities/player/player.tscn" id="3_3aqo6"]
+[ext_resource type="PackedScene" uid="uid://cajaiu3urjdey" path="res://entities/core/core.tscn" id="4_earhg"]
 [ext_resource type="PackedScene" uid="uid://dvwuob3h2jnbp" path="res://ui/player_interface.tscn" id="4_oox4p"]
 [ext_resource type="Script" uid="uid://667cxhx3nt5s" path="res://game/managers/respawn_manager.gd" id="5_k2uud"]
 [ext_resource type="Script" uid="uid://bwdme3hgh0o1k" path="res://game/managers/wave_manager.gd" id="6_3aqo6"]
+[ext_resource type="PackedScene" uid="uid://cpejejjxc7fns" path="res://ui/card_picker.tscn" id="6_fal5o"]
+[ext_resource type="Script" uid="uid://bjgglulcxuos5" path="res://game/managers/player_manager.gd" id="7_rlct4"]
+[ext_resource type="Script" uid="uid://gfdxkgkpxac8" path="res://game/managers/experience_manager.gd" id="9_u6ue0"]
 
 [node name="Level" type="Node2D" unique_id=1422594125]
 script = ExtResource("1_oox4p")
@@ -14,6 +18,9 @@ metadata/_custom_type_script = "uid://ddjckacc4b1tn"
 [node name="Camera2D" parent="." unique_id=1431602614 instance=ExtResource("2_k2uud")]
 
 [node name="World" type="Node2D" parent="." unique_id=1297348249]
+
+[node name="Core" parent="World" unique_id=1699053058 instance=ExtResource("4_earhg")]
+iseconds = 0.1
 
 [node name="Player" parent="World" unique_id=1032287699 instance=ExtResource("3_3aqo6")]
 movement_speed = 300.0
@@ -26,6 +33,9 @@ movement_speed = 300.0
 
 [node name="PlayerInterface" parent="CanvasLayer" unique_id=550417449 instance=ExtResource("4_oox4p")]
 
+[node name="CardPicker" parent="CanvasLayer" unique_id=243250279 instance=ExtResource("6_fal5o")]
+visible = false
+
 [node name="Managers" type="Node2D" parent="." unique_id=469965755]
 
 [node name="WaveManager" type="Node" parent="Managers" unique_id=23328900]
@@ -35,3 +45,11 @@ metadata/_custom_type_script = "uid://bwdme3hgh0o1k"
 [node name="RespawnManager" type="Node" parent="Managers" unique_id=771943659]
 script = ExtResource("5_k2uud")
 metadata/_custom_type_script = "uid://667cxhx3nt5s"
+
+[node name="PlayerManager" type="Node" parent="Managers" unique_id=1986142411]
+script = ExtResource("7_rlct4")
+metadata/_custom_type_script = "uid://bjgglulcxuos5"
+
+[node name="ExperienceManager" type="Node" parent="Managers" unique_id=637177970]
+script = ExtResource("9_u6ue0")
+metadata/_custom_type_script = "uid://gfdxkgkpxac8"

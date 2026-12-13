@@ -1,4 +1,4 @@
-extends Weapon
+extends Ability
 class_name SlashWeapon
 
 @export var hitbox: Area2D

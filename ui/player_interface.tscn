@@ -2,8 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://d06laich373ch" path="res://ui/resources/ingame_theme.tres" id="1_hnui3"]
 [ext_resource type="Script" uid="uid://b4qvgcdehq7nl" path="res://ui/progress_bar.gd" id="2_221b7"]
-[ext_resource type="Script" uid="uid://dn1j5brp1tnud" path="res://ui/wave_counter.gd" id="3_5xieb"]
-[ext_resource type="Script" uid="uid://ti1ralv7oyj6" path="res://ui/enemy_counter.gd" id="4_4o4iy"]
+[ext_resource type="Script" uid="uid://dn1j5brp1tnud" path="res://ui/game/wave_counter.gd" id="3_5xieb"]
+[ext_resource type="Script" uid="uid://ti1ralv7oyj6" path="res://ui/game/enemy_counter.gd" id="4_4o4iy"]
+[ext_resource type="Script" uid="uid://bvrloh8j8viln" path="res://ui/level_up_button.gd" id="5_4o4iy"]
 
 [sub_resource type="Theme" id="Theme_n57ph"]
 
@@ -34,6 +35,16 @@ corner_radius_bottom_right = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2c8j"]
 bg_color = Color(1, 0.4862745, 0.18039216, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3grbr"]
+bg_color = Color(0, 0.85000014, 1, 0.5647059)
+corner_radius_top_left = 25
+corner_radius_bottom_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp7oe"]
+bg_color = Color(0.36, 0.9040001, 1, 0.5647059)
 corner_radius_top_left = 25
 corner_radius_bottom_right = 25
 
@@ -105,29 +116,33 @@ value = 2000.0
 script = ExtResource("2_221b7")
 tracked_signal_name = "core_health_update"
 
-[node name="WaveContainer" type="PanelContainer" parent="MarginContainer" unique_id=1682857449]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2041278079]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="WaveContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1682857449]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/WaveContainer" unique_id=445561504]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/WaveContainer" unique_id=445561504]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/WaveContainer/MarginContainer" unique_id=1490169819]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/WaveContainer/MarginContainer" unique_id=1490169819]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="WaveCounter" type="Label" parent="MarginContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=784789510]
+[node name="WaveCounter" type="Label" parent="MarginContainer/HBoxContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=784789510]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "Wave: 0/11"
 script = ExtResource("3_5xieb")
 
-[node name="IntermissionProgressBar" type="ProgressBar" parent="MarginContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=81224141]
+[node name="IntermissionProgressBar" type="ProgressBar" parent="MarginContainer/HBoxContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=81224141]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_41o2c")
@@ -137,9 +152,44 @@ script = ExtResource("2_221b7")
 tracked_signal_name = "wave_intermission_tick"
 reversed = true
 
-[node name="EnemyCounter" type="Label" parent="MarginContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=671950338]
+[node name="EnemyCounter" type="Label" parent="MarginContainer/HBoxContainer/WaveContainer/MarginContainer/VBoxContainer2" unique_id=671950338]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "Enemies: 0"
 script = ExtResource("4_4o4iy")
+
+[node name="LevelBarContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=1235130759]
+visible = false
+custom_minimum_size = Vector2(0, 61)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/LevelBarContainer" unique_id=1032189228]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/HBoxContainer/LevelBarContainer/MarginContainer" unique_id=453045330]
+custom_minimum_size = Vector2(760, 45)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_3grbr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp7oe")
+show_percentage = false
+script = ExtResource("2_221b7")
+tracked_signal_name = "player_xp_update"
+
+[node name="LevelUpContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=2033766500]
+visible = false
+custom_minimum_size = Vector2(122, 61)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/LevelUpContainer" unique_id=2003703369]
+custom_maximum_size = Vector2(-1, 61)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/LevelUpContainer/MarginContainer" unique_id=1431418261]
+layout_mode = 2
+text = "LEVEL UP"
+script = ExtResource("5_4o4iy")
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/LevelUpContainer/MarginContainer/Button" to="MarginContainer/HBoxContainer/LevelUpContainer/MarginContainer/Button" method="_on_pressed"]

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="57.971714mm"
+   height="58.257343mm"
+   viewBox="0 0 57.971714 58.257343"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="acid.svg"
+   inkscape:export-filename="acid.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.9808201"
+     inkscape:cx="146.93943"
+     inkscape:cy="105.84335"
+     inkscape:window-width="1261"
+     inkscape:window-height="1390"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-2.1302862,-1.3019079)">
+    <path
+       id="path1"
+       style="fill:#99ff55;stroke:#008000;stroke-width:1.44401"
+       d="M 27.015901,2.4180082 C 20.073543,2.889525 6.5772224,14.510245 12.282629,20.756159 c 4.016098,4.396566 3.663877,5.781522 -0.144692,4.624191 A 4.4838011,4.4838011 0 0 0 7.7176074,21.647683 4.4838011,4.4838011 0 0 0 3.2336332,26.131657 4.4838011,4.4838011 0 0 0 7.7176074,30.615632 4.4838011,4.4838011 0 0 0 9.229171,30.353097 c 1.751456,6.433969 7.962241,15.631992 12.893539,10.317417 2.197008,-2.367767 4.452588,3.341395 6.855737,7.394728 a 5.892996,5.892996 0 0 0 -2.08735,4.499388 5.892996,5.892996 0 0 0 5.89311,5.89311 5.892996,5.892996 0 0 0 5.892612,-5.89311 5.892996,5.892996 0 0 0 -1.69156,-4.132436 c 0.958007,-1.548184 1.366858,-2.924087 2.722307,-2.623359 0.710874,0.157719 1.590908,0.354739 2.544797,0.544959 a 6.4908353,6.0638072 0 0 0 5.733997,3.22152 6.4908353,6.0638072 0 0 0 6.490775,-6.063658 6.4908353,6.0638072 0 0 0 -6.490775,-6.063657 6.4908353,6.0638072 0 0 0 -2.390657,0.426121 C 43.618872,34.777646 57.031301,36.090973 58.880061,33.529866 60.284132,31.584793 50.11411,26.788787 50.377515,25.090965 52.768876,9.6770242 45.388499,17.011047 44.171651,14.709905 43.842424,14.087314 43.780872,13.356579 43.841494,12.590732 a 4.9535327,4.9535327 0 0 0 2.436402,-4.2661893 4.9535327,4.9535327 0 0 0 -4.953355,-4.9533544 4.9535327,4.9535327 0 0 0 -4.953354,4.9533544 4.9535327,4.9535327 0 0 0 0.571311,2.3096093 c -3.094172,3.071709 -6.435209,5.169525 -6.122827,-4.3591703 0.09613,-2.9324084 -1.489651,-4.0141458 -3.80377,-3.8569735 z" />
+    <text
+       xml:space="preserve"
+       style="font-size:10.5833px;writing-mode:lr-tb;direction:ltr;white-space:pre;inline-size:13.2462;display:inline;fill:#000000;fill-opacity:1;stroke-width:2.055"
+       x="69.919273"
+       y="13.808115"
+       id="text16"><tspan
+         x="69.919273"
+         y="13.808115"
+         id="tspan2"><tspan
+           dx="0 7.0589781 5.2916498 2.3512707"
+           id="tspan1">Acid</tspan></tspan></text>
+  </g>
+</svg>

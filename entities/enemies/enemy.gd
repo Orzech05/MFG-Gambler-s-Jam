@@ -12,11 +12,13 @@ class_name Enemy
 @export var minimum_follow_range: float = 100
 @export var maximum_follow_range: float = 1000
 
+@export var xp: float = 10
+
 func _ready() -> void:
 	super._ready()
 	add_to_group("enemies")
 	GameManager.enemy_spawned.emit()
 
 func die():
-	GameManager.enemy_died.emit()
+	GameManager.enemy_died.emit(xp)
 	super.die()

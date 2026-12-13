@@ -16,4 +16,4 @@ func spawn_player(player_stats: Dictionary = {}):
 	var player = player_scene.instantiate()
 	player.global_position = global_position
 	GameManager.world.add_child(player)
-	GameManager.load_player_stats(player, player_stats)
+	GameManager.player_manager.load_player_stats(player, player_stats)

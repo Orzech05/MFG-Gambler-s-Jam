@@ -1,6 +1,6 @@
 @abstract
 extends Node2D
-class_name Weapon
+class_name Ability
 
 @export var attack_animation: AnimationPlayer
 @export var base_damage: float

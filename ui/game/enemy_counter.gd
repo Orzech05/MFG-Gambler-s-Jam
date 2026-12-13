@@ -10,7 +10,7 @@ func _add():
 	count += 1
 	_update_text()
 
-func _sub():
+func _sub(_xp):
 	count -= 1
 	_update_text()
 

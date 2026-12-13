@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dxfevhpfgwlak"]
+
+[ext_resource type="Theme" uid="uid://d06laich373ch" path="res://ui/resources/ingame_theme.tres" id="1_nuocw"]
+[ext_resource type="Script" uid="uid://bhm2fvo0qabya" path="res://ui/cards/card.gd" id="2_l0ro4"]
+[ext_resource type="Texture2D" uid="uid://djyrnl0jqla4f" path="res://ui/cards/textures/ability_card.svg" id="3_nuocw"]
+[ext_resource type="Texture2D" uid="uid://vnkfw3gtoqoy" path="res://ui/symbols/shockwave.svg" id="4_40cl8"]
+
+[node name="Card" type="MarginContainer" unique_id=1264286583 node_paths=PackedStringArray("symbol_container", "title_container", "description_container")]
+offset_right = 172.0
+offset_bottom = 221.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("1_nuocw")
+script = ExtResource("2_l0ro4")
+symbol_container = NodePath("AspectRatioContainer/MarginContainer/VBoxContainer/IconPanel/MarginContainer/Icon")
+title_container = NodePath("AspectRatioContainer/MarginContainer/VBoxContainer/TextPanel/MarginContainer/VBoxContainer/Title")
+description_container = NodePath("AspectRatioContainer/MarginContainer/VBoxContainer/TextPanel/MarginContainer/VBoxContainer/Description")
+metadata/_custom_type_script = "uid://bhm2fvo0qabya"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=504959286]
+layout_mode = 2
+texture = ExtResource("3_nuocw")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=360295208]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer" unique_id=217465008]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AspectRatioContainer/MarginContainer" unique_id=1360010465]
+layout_mode = 2
+alignment = 1
+
+[node name="IconPanel" type="PanelContainer" parent="AspectRatioContainer/MarginContainer/VBoxContainer" unique_id=247718851]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer/MarginContainer/VBoxContainer/IconPanel" unique_id=1713909208]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="AspectRatioContainer/MarginContainer/VBoxContainer/IconPanel/MarginContainer" unique_id=1483736116]
+custom_minimum_size = Vector2(90, 90)
+custom_maximum_size = Vector2(90, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_40cl8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextPanel" type="PanelContainer" parent="AspectRatioContainer/MarginContainer/VBoxContainer" unique_id=2140150014]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer/MarginContainer/VBoxContainer/TextPanel" unique_id=1547088656]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AspectRatioContainer/MarginContainer/VBoxContainer/TextPanel/MarginContainer" unique_id=1822610153]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AspectRatioContainer/MarginContainer/VBoxContainer/TextPanel/MarginContainer/VBoxContainer" unique_id=1340366930]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Title"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Description" type="Label" parent="AspectRatioContainer/MarginContainer/VBoxContainer/TextPanel/MarginContainer/VBoxContainer" unique_id=953914702]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1076336750]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_focus_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_focus_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_pressed"]

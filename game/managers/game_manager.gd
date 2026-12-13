@@ -4,9 +4,10 @@ extends Node
 signal player_spawned();
 signal player_died(vars: Dictionary);
 signal player_health_update(current_health, max_health);
+signal player_xp_update(current_xp, max_xp);
 
 signal enemy_spawned();
-signal enemy_died();
+signal enemy_died(xp: float);
 
 signal core_health_update(current_health, max_health);
 signal core_died();
@@ -14,29 +15,24 @@ signal core_died();
 signal wave_spawned(wave_number: int);
 signal total_waves(total: int);
 signal wave_intermission_tick(value: int, max_value: int);
+
+signal level_up(count: int);
+signal level_up_button_pressed();
 @warning_ignore_restore("unused_signal")
 
+var player_manager: PlayerManager = null
 var wave_manager: WaveManager = null
+var experience_manager: ExperienceManager = null
 
 var world: Node2D = null
 var core: Core = null
 var player: Player = null
 var camera: Camera2D = null
+var card_picker: CardPicker = null
+
+var level_up_button: Button = null
 
 var enemy_container: Node2D = null
 
 func _ready() -> void:
 	await get_tree().process_frame
-
-func save_player_stats(player_instance: Player) -> Dictionary:
-	var stats = {}
-	stats["i_seconds"]= player_instance.iseconds;
-	stats["push_force"]= player_instance.push_force;
-	stats["max_health"]= player_instance.max_health;
-	stats["movement_speed"]= player_instance.movement_speed;
-	
-	return stats
-
-func load_player_stats(player_instance: Player, stats: Dictionary) -> void:
-	for property_name in stats:
-		player_instance.set(property_name, stats[property_name])

@@ -7,6 +7,7 @@ class_name Level
 func _ready() -> void:
 	GameManager.world = $"World"
 	GameManager.enemy_container = $"World/Enemies"
+	GameManager.card_picker = $"CanvasLayer/CardPicker"
 	
 	camera.target = GameManager.player
 	
@@ -16,6 +17,8 @@ func _ready() -> void:
 	GameManager.core_died.connect(func():
 		camera.target = GameManager.core
 	)
+	
+	GameManager.player.ability_manager.add_ability(Abilities.slash, Gestures.primary)
 
 func _init_player() -> void:
 	camera.target = GameManager.player
