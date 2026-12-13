@@ -1,24 +1,16 @@
 [gd_scene format=3 uid="uid://dxsejk8n8ojxo"]
 
 [ext_resource type="Script" uid="uid://d0bxeo6n7f4hx" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="Texture2D" uid="uid://ky4j54tyeoox" path="res://entities/white_cell.png" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://dv3xx4b7qnieo" path="res://entities/player/ability_manager.gd" id="2_sglur"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d2o7q"]
 radius = 30.016663
 
-[sub_resource type="Gradient" id="Gradient_symyc"]
-offsets = PackedFloat32Array(0.70958084, 0.92168677, 1)
-colors = PackedColorArray(1, 0.8212882, 0.6822451, 1, 1, 0.93, 0.95916665, 1, 0.54269326, 0, 0.09910657, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_15w3e"]
-gradient = SubResource("Gradient_symyc")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
 [node name="Player" type="CharacterBody2D" unique_id=1032287699]
 motion_mode = 1
 script = ExtResource("1_symyc")
+max_health = 200.0
 metadata/_custom_type_script = "uid://d0bxeo6n7f4hx"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543052289]
@@ -26,7 +18,7 @@ shape = SubResource("CircleShape2D_d2o7q")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957739568]
 z_index = 2
-texture = SubResource("GradientTexture2D_15w3e")
+texture = ExtResource("2_bls4j")
 
 [node name="AbilityManager" type="Node2D" parent="." unique_id=1040462721]
 script = ExtResource("2_sglur")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bjva8usydhi37"]
+
+[ext_resource type="PackedScene" uid="uid://1chgqors24c6" path="res://entities/enemies/virus/virus.tscn" id="1_0do3p"]
+[ext_resource type="Texture2D" uid="uid://tbsur2ydilfl" path="res://entities/enemies/virus/wirus_red.png" id="2_sm7yk"]
+[ext_resource type="AudioStream" uid="uid://bjw2x86a04xb7" path="res://sound/dash.mp3" id="3_sm7yk"]
+[ext_resource type="AudioStream" uid="uid://bb1kablqjv220" path="res://sound/attack.mp3" id="4_7qtvs"]
+
+[node name="Virus" unique_id=1699053058 instance=ExtResource("1_0do3p")]
+attack_range = 100.0
+attack_damage = 3.0
+attack_cooldown = 3.0
+xp = 10.0
+movement_speed = 600.0
+
+[node name="Sprite2D" parent="JellySprite" parent_id_path=PackedInt32Array(972093714) index="0" unique_id=842425989]
+position = Vector2(0, -4.7683716e-07)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_sm7yk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="3" unique_id=2053895350]
+stream = ExtResource("3_sm7yk")
+volume_db = -6.915
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." index="4" unique_id=2135725587]
+stream = ExtResource("4_7qtvs")
+volume_db = 0.5

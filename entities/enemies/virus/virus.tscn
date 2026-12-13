@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c17oqpifidenm" path="res://entities/enemies/base_enemy.tscn" id="1_20205"]
 [ext_resource type="Script" uid="uid://dci6lsg6c0jdo" path="res://entities/enemies/virus/virus.gd" id="2_7x3g4"]
 [ext_resource type="Texture2D" uid="uid://dhxf7cbncg8vq" path="res://entities/enemies/virus/sprite.png" id="2_cse4q"]
+[ext_resource type="AudioStream" uid="uid://bjw2x86a04xb7" path="res://sound/dash.mp3" id="4_efxub"]
+[ext_resource type="AudioStream" uid="uid://bb1kablqjv220" path="res://sound/attack.mp3" id="5_iqi7m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jm4vq"]
 radius = 37.0
@@ -20,6 +22,7 @@ attack_damage = 10.0
 attack_cooldown = 5.0
 minimum_follow_range = 250.0
 maximum_follow_range = 2000.0
+xp = 10.0
 max_health = 20.0
 movement_speed = 200.0
 
@@ -36,3 +39,9 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=1708384937]
 shape = SubResource("CircleShape2D_n57ph")
 debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1814854896]
+stream = ExtResource("4_efxub")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." index="4" unique_id=1782275223]
+stream = ExtResource("5_iqi7m")

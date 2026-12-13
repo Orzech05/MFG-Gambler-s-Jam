@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://cpejejjxc7fns" path="res://ui/card_picker.tscn" id="6_fal5o"]
 [ext_resource type="Script" uid="uid://bjgglulcxuos5" path="res://game/managers/player_manager.gd" id="7_rlct4"]
 [ext_resource type="Script" uid="uid://gfdxkgkpxac8" path="res://game/managers/experience_manager.gd" id="9_u6ue0"]
+[ext_resource type="Texture2D" uid="uid://bk7lxwh3mmq4h" path="res://bckground.png" id="11_3rj88"]
+[ext_resource type="Texture2D" uid="uid://dwm1yhxs5xlif" path="res://bone1.png" id="12_klwti"]
 
 [node name="Level" type="Node2D" unique_id=1422594125]
 script = ExtResource("1_oox4p")
@@ -53,3 +55,37 @@ metadata/_custom_type_script = "uid://bjgglulcxuos5"
 [node name="ExperienceManager" type="Node" parent="Managers" unique_id=637177970]
 script = ExtResource("9_u6ue0")
 metadata/_custom_type_script = "uid://gfdxkgkpxac8"
+
+[node name="Bckground" type="Sprite2D" parent="." unique_id=661608745]
+z_index = -7
+position = Vector2(5.000001, 156)
+scale = Vector2(4.010742, 3.580078)
+texture = ExtResource("11_3rj88")
+
+[node name="Bone1" type="Sprite2D" parent="." unique_id=16586040]
+position = Vector2(-1181, -1022)
+rotation = -6.1679935
+texture = ExtResource("12_klwti")
+
+[node name="Bone2" type="Sprite2D" parent="." unique_id=830479999]
+position = Vector2(1305, -549.99994)
+rotation = 3.0264008
+texture = ExtResource("12_klwti")
+
+[node name="Bone3" type="Sprite2D" parent="." unique_id=1462590781]
+position = Vector2(-1151, -1354)
+texture = ExtResource("12_klwti")
+
+[node name="Bone4" type="Sprite2D" parent="." unique_id=699123858]
+position = Vector2(-1206, -757)
+texture = ExtResource("12_klwti")
+
+[node name="Bone5" type="Sprite2D" parent="." unique_id=712625761]
+position = Vector2(1175.0001, -844)
+rotation = -3.2724924
+texture = ExtResource("12_klwti")
+
+[node name="Bone6" type="Sprite2D" parent="." unique_id=1939436809]
+position = Vector2(1129, -1131)
+rotation = -3.3597589
+texture = ExtResource("12_klwti")
