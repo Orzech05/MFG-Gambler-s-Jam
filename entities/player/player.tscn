@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dxsejk8n8ojxo"]
 
 [ext_resource type="Script" uid="uid://d0bxeo6n7f4hx" path="res://entities/player/player.gd" id="1_symyc"]
-[ext_resource type="Texture2D" uid="uid://ky4j54tyeoox" path="res://entities/white_cell.png" id="2_bls4j"]
+[ext_resource type="Texture2D" uid="uid://ky4j54tyeoox" path="res://entities/player/white_cell.png" id="2_bls4j"]
 [ext_resource type="Script" uid="uid://dv3xx4b7qnieo" path="res://entities/player/ability_manager.gd" id="2_sglur"]
+[ext_resource type="Script" uid="uid://iqid3jhybl8e" path="res://common/jelly_sprite.gd" id="3_bls4j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d2o7q"]
 radius = 30.016663
@@ -10,16 +11,23 @@ radius = 30.016663
 [node name="Player" type="CharacterBody2D" unique_id=1032287699]
 motion_mode = 1
 script = ExtResource("1_symyc")
-max_health = 200.0
 metadata/_custom_type_script = "uid://d0bxeo6n7f4hx"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=543052289]
 shape = SubResource("CircleShape2D_d2o7q")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1957739568]
-z_index = 2
-texture = ExtResource("2_bls4j")
-
 [node name="AbilityManager" type="Node2D" parent="." unique_id=1040462721]
 script = ExtResource("2_sglur")
 metadata/_custom_type_script = "uid://dv3xx4b7qnieo"
+
+[node name="JellySprite" type="Node2D" parent="." unique_id=1100961915 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("3_bls4j")
+body = NodePath("..")
+sprite = NodePath("Sprite2D")
+stretch_strength = 1.25
+stretch_easing = 0.5
+metadata/_custom_type_script = "uid://iqid3jhybl8e"
+
+[node name="Sprite2D" type="Sprite2D" parent="JellySprite" unique_id=1957739568]
+z_index = 2
+texture = ExtResource("2_bls4j")

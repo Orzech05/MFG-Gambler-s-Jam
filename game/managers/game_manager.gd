@@ -36,3 +36,7 @@ var enemy_container: Node2D = null
 
 func _ready() -> void:
 	await get_tree().process_frame
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.keycode == KEY_ESCAPE: get_tree().quit()

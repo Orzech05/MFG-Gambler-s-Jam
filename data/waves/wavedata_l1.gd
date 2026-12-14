@@ -96,5 +96,4 @@ const data = [
 			virus_blue: 0,
 		}
 	},
-
 ]

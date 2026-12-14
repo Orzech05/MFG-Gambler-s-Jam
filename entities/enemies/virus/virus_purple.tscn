@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://doj0gqt72yxhd"]
+
+[ext_resource type="PackedScene" uid="uid://1chgqors24c6" path="res://entities/enemies/virus/virus.tscn" id="1_c5pmd"]
+[ext_resource type="Script" uid="uid://brp3xnl7b416e" path="res://entities/enemies/virus/virus_purple.gd" id="2_tpihf"]
+[ext_resource type="Texture2D" uid="uid://1xn71lx67jej" path="res://entities/enemies/virus/virus_purple.png" id="3_by3j6"]
+
+[node name="Virus" unique_id=1699053058 instance=ExtResource("1_c5pmd")]
+script = ExtResource("2_tpihf")
+max_health = 5.0
+
+[node name="Sprite2D" parent="JellySprite" parent_id_path=PackedInt32Array(972093714) index="0" unique_id=842425989]
+position = Vector2(0, 0)
+texture = ExtResource("3_by3j6")

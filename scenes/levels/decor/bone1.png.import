@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwm1yhxs5xlif"
-path="res://.godot/imported/bone1.png-7c211f811cdeaba585e98ca5451074f4.ctex"
+path="res://.godot/imported/bone1.png-d910a61079fdcaa0a0d732684a739218.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bone1.png"
-dest_files=["res://.godot/imported/bone1.png-7c211f811cdeaba585e98ca5451074f4.ctex"]
+source_file="res://scenes/levels/decor/bone1.png"
+dest_files=["res://.godot/imported/bone1.png-d910a61079fdcaa0a0d732684a739218.ctex"]
 
 [params]
 

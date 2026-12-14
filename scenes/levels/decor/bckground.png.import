@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ky4j54tyeoox"
-path="res://.godot/imported/white_cell.png-73728c19741ae1195206f6228abcba3c.ctex"
+uid="uid://bk7lxwh3mmq4h"
+path="res://.godot/imported/bckground.png-6850144420df6175c5db25dc0da629c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/white_cell.png"
-dest_files=["res://.godot/imported/white_cell.png-73728c19741ae1195206f6228abcba3c.ctex"]
+source_file="res://scenes/levels/decor/bckground.png"
+dest_files=["res://.godot/imported/bckground.png-6850144420df6175c5db25dc0da629c3.ctex"]
 
 [params]
 

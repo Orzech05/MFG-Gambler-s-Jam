@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c6pvrjbhbvcgk"]
+
+[ext_resource type="PackedScene" uid="uid://mprvy3y4l7t4" path="res://scenes/base_level.tscn" id="1_x42e6"]
+[ext_resource type="Script" uid="uid://cdsa834khldxm" path="res://data/waves/wavedata_l1.gd" id="2_6761a"]
+[ext_resource type="Script" uid="uid://c2fno4m3n2li7" path="res://game/enemy_spawn.gd" id="3_6761a"]
+[ext_resource type="Texture2D" uid="uid://bk7lxwh3mmq4h" path="res://scenes/levels/decor/bckground.png" id="3_sk5k4"]
+[ext_resource type="Texture2D" uid="uid://dwm1yhxs5xlif" path="res://scenes/levels/decor/bone1.png" id="4_oc4kc"]
+
+[node name="Level" unique_id=1422594125 instance=ExtResource("1_x42e6")]
+wave_data = ExtResource("2_6761a")
+
+[node name="EnemySpawn" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="0" unique_id=461844890]
+position = Vector2(-1157, 1118)
+script = ExtResource("3_6761a")
+radius = 600.0
+metadata/_custom_type_script = "uid://c2fno4m3n2li7"
+
+[node name="EnemySpawn2" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="1" unique_id=970092109]
+position = Vector2(1285, -982)
+script = ExtResource("3_6761a")
+radius = 600.0
+metadata/_custom_type_script = "uid://c2fno4m3n2li7"
+
+[node name="EnemySpawn3" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="2" unique_id=595662539]
+position = Vector2(-1125, -941)
+script = ExtResource("3_6761a")
+radius = 600.0
+metadata/_custom_type_script = "uid://c2fno4m3n2li7"
+
+[node name="EnemySpawn4" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="3" unique_id=1980496047]
+position = Vector2(1171, 1102)
+script = ExtResource("3_6761a")
+radius = 600.0
+metadata/_custom_type_script = "uid://c2fno4m3n2li7"
+
+[node name="Bckground" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="0" unique_id=1142177805]
+z_index = -7
+position = Vector2(5.000001, 156)
+scale = Vector2(4.010742, 3.580078)
+texture = ExtResource("3_sk5k4")
+
+[node name="Bone1" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="1" unique_id=1084317460]
+position = Vector2(-1181, -1022)
+rotation = 0.115191765
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_oc4kc")
+
+[node name="Bone2" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="2" unique_id=584934015]
+position = Vector2(1305, -549.99994)
+rotation = 3.0264008
+texture = ExtResource("4_oc4kc")
+
+[node name="Bone3" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="3" unique_id=1524066917]
+position = Vector2(-1151, -1354)
+texture = ExtResource("4_oc4kc")
+
+[node name="Bone4" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="4" unique_id=648630385]
+position = Vector2(-1206, -757)
+texture = ExtResource("4_oc4kc")
+
+[node name="Bone5" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="5" unique_id=1992528147]
+position = Vector2(1175.0001, -844)
+rotation = 3.0106928
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_oc4kc")
+
+[node name="Bone6" type="Sprite2D" parent="World/Background" parent_id_path=PackedInt32Array(923464957) index="6" unique_id=185006856]
+position = Vector2(1129, -1131)
+rotation = 2.9234264
+texture = ExtResource("4_oc4kc")

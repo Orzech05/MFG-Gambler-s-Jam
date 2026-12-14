@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bwfn4t1rcs1di"]
+
+[ext_resource type="Script" uid="uid://ctgi265wtm8pt" path="res://scenes/main_menu/new_game_menu.gd" id="1_037ec"]
+[ext_resource type="Script" uid="uid://bisr65q7rh0pn" path="res://scenes/main_menu/quit.gd" id="1_vjb58"]
+[ext_resource type="Theme" uid="uid://d06laich373ch" path="res://ui/resources/ingame_theme.tres" id="1_y1o0p"]
+[ext_resource type="Texture2D" uid="uid://c8et06ehenh4e" path="res://scenes/main_menu/image.png" id="4_037ec"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ovsr"]
+bg_color = Color(0.0732544, 0.11818171, 0.10973471, 1)
+
+[node name="Control" type="Control" unique_id=776576671]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y1o0p")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1896220981]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3ovsr")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer" unique_id=2032658458]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer2" unique_id=842914950]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/VBoxContainer2/Control" unique_id=1991133067]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -444.0
+offset_top = -147.0
+offset_right = 444.0
+offset_bottom = 147.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.17627825
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_037ec")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer2" unique_id=1651787429]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="new_game" type="Button" parent="PanelContainer/VBoxContainer2/VBoxContainer" unique_id=79085596]
+layout_mode = 2
+text = "New Game"
+script = ExtResource("1_037ec")
+
+[node name="quit" type="Button" parent="PanelContainer/VBoxContainer2/VBoxContainer" unique_id=851972479]
+layout_mode = 2
+text = "Quit
+"
+script = ExtResource("1_vjb58")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer2/VBoxContainer/new_game" to="PanelContainer/VBoxContainer2/VBoxContainer/new_game" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer2/VBoxContainer/quit" to="PanelContainer/VBoxContainer2/VBoxContainer/quit" method="_on_pressed"]

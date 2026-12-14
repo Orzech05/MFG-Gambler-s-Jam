@@ -1,7 +1,7 @@
 extends Enemy
 class_name Virus
-@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
-@onready var audio_stream_player_2d_2: AudioStreamPlayer2D = $AudioStreamPlayer2D2
+@onready var dash_sound: AudioStreamPlayer2D = $DashSound
+@onready var attack_sound: AudioStreamPlayer2D = $AttackSound
 
 @export var dash_attack_speed: float = 600
 
@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 	
 	if attacking:
 		attack_entities()
-		audio_stream_player_2d_2.play()
+		attack_sound.play()
 	
 	if attack_on_cooldown: return
 	
@@ -41,7 +41,7 @@ func _physics_process(_delta: float) -> void:
 	collision_mask = 0
 	
 	var slide_vector = global_position.direction_to(target.global_position)*dash_attack_speed
-	audio_stream_player_2d.play()
+	dash_sound.play()
 	apply_impulse(slide_vector)
 	
 	await get_tree().create_timer(attack_duration).timeout

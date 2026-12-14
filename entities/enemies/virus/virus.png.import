@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk7lxwh3mmq4h"
-path="res://.godot/imported/bckground.png-99c6d940772986adf8b4626e445c6d0a.ctex"
+uid="uid://dhxf7cbncg8vq"
+path="res://.godot/imported/virus.png-1593076c53831e2c826156b1dba97b6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bckground.png"
-dest_files=["res://.godot/imported/bckground.png-99c6d940772986adf8b4626e445c6d0a.ctex"]
+source_file="res://entities/enemies/virus/virus.png"
+dest_files=["res://.godot/imported/virus.png-1593076c53831e2c826156b1dba97b6c.ctex"]
 
 [params]
 

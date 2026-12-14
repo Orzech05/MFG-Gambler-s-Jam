@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1xn71lx67jej"
-path="res://.godot/imported/wirus_purple.png-e398fdb93b09676483d9e5616e748388.ctex"
+uid="uid://tbsur2ydilfl"
+path="res://.godot/imported/virus_red.png-f97b92d552a26480b6b18e6fce70b0db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/enemies/virus/wirus_purple.png"
-dest_files=["res://.godot/imported/wirus_purple.png-e398fdb93b09676483d9e5616e748388.ctex"]
+source_file="res://entities/enemies/virus/virus_red.png"
+dest_files=["res://.godot/imported/virus_red.png-f97b92d552a26480b6b18e6fce70b0db.ctex"]
 
 [params]
 

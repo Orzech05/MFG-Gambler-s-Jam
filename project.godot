@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="cell war"
+config/name="Cell War"
 run/main_scene="uid://bwfn4t1rcs1di"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"

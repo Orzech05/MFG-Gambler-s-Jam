@@ -1,7 +1,7 @@
 extends Node
 class_name RespawnManager
 
-@export var spawn_delay: float = 1
+@export var spawn_delay: float = 5
 
 func _ready() -> void:
 	GameManager.player_died.connect(respawn_player)

@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://d06laich373ch" path="res://ui/resources/ingame_theme.tres" id="1_hnui3"]
 [ext_resource type="Script" uid="uid://b4qvgcdehq7nl" path="res://ui/progress_bar.gd" id="2_221b7"]
-[ext_resource type="Script" uid="uid://dn1j5brp1tnud" path="res://ui/game/wave_counter.gd" id="3_5xieb"]
-[ext_resource type="Script" uid="uid://ti1ralv7oyj6" path="res://ui/game/enemy_counter.gd" id="4_4o4iy"]
+[ext_resource type="Script" uid="uid://dn1j5brp1tnud" path="res://ui/counters/wave_counter.gd" id="3_5xieb"]
+[ext_resource type="Script" uid="uid://ti1ralv7oyj6" path="res://ui/counters/enemy_counter.gd" id="4_4o4iy"]
 [ext_resource type="Script" uid="uid://bvrloh8j8viln" path="res://ui/level_up_button.gd" id="5_4o4iy"]
 
 [sub_resource type="Theme" id="Theme_n57ph"]

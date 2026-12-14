@@ -14,19 +14,16 @@ wave_data = ExtResource("3_6xh4u")
 zoom = Vector2(0.5, 0.5)
 max_zoom = 1.0
 
-[node name="Player" parent="World" parent_id_path=PackedInt32Array(1297348249) index="1" unique_id=1032287699]
-max_health = 1.0
-
 [node name="EnemySpawn" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="0" unique_id=1082381124]
-position = Vector2(1027, 329)
+position = Vector2(1197, -872)
 script = ExtResource("3_48ne7")
 radius = 300.0
 metadata/_custom_type_script = "uid://c2fno4m3n2li7"
 
 [node name="EnemySpawn2" type="Node2D" parent="World/EnemySpawns" parent_id_path=PackedInt32Array(419088497) index="1" unique_id=1161464193]
-position = Vector2(699, 51)
+position = Vector2(-1245, 1237)
 script = ExtResource("3_48ne7")
-radius = 50.0
+radius = 300.0
 metadata/_custom_type_script = "uid://c2fno4m3n2li7"
 
 [node name="ExperienceManager" parent="Managers" parent_id_path=PackedInt32Array(469965755) index="3" unique_id=637177970]
